@@ -132,6 +132,14 @@
         };
         function document_mousemove_unbind(e) {
           $(document).unbind("mousemove", document_mousemove_bind);
+          // When a drag ends, snap to the nearest slide so the view
+          // is never left halfway between two panels.
+          var h = $(".hSlider_scroll .hSlider_handle", obj);
+          if (h.attr("is_dragging")) {
+            h.removeAttr("is_dragging");
+            var all = $(".hSlider_top ul li", obj);
+            obj.hSlider('move_index', all.index($(".hSlider_top .hSlider_selected", obj)), true);
+          }
         }
         function window_resize_bind(e) {
           $.each( [".hSlider_top ul", ".hSlider_bottom ul"], function(i, el) {
@@ -179,11 +187,6 @@
             $(document)
               .unbind("mousemove", document_mousemove_bind)
               .bind("mousemove", document_mousemove_bind);
-          })
-          .bind("mouseup", function() {
-            var that = $(this);
-            that.removeAttr("is_dragging");
-            $(document).unbind("mousemove", document_mousemove_bind);
           });
 
         obj.hSlider('move', 0, true);
