@@ -77,13 +77,11 @@
         }
       });
       function after_anim(el, px) {
-        $('li', el).removeClass("hSlider_selected");
-        $('li', el).each(function(i) {
-          var that = $(this);
-          if( that.position().left == px ) {
-            that.addClass("hSlider_selected");
-          }
-        });
+        // Mark the nearest panel as selected. An exact pixel match fails
+        // after dragging or clicking a tick, which left nothing selected.
+        var lis = $('li', el);
+        var idx = Math.round(parseFloat(px) / lis.width());
+        lis.removeClass("hSlider_selected").eq(idx).addClass("hSlider_selected");
       }
     },
     init: function( options ) {
@@ -156,7 +154,7 @@
               var h = $(".hSlider_scroll .hSlider_handle", obj);
               var w2 = h.width();
               h.animate({ left: that.position().left + 6 });
-              var p = parseFloat(that.attr("pos")).toFixed(2);
+              var p = parseFloat(that.attr("pos"));
               obj.hSlider('move', p, true);
             });
         }
