@@ -219,8 +219,9 @@
         });
 
         $(".project_thumb img").bind("click", function(e) {
-          var key = parseInt( $(this).attr("id").replace("key_", "") );
-          $("#mydiv").hSlider("move_index", key, true);
+          // Use the thumbnail's position, not its project id (ids skip numbers).
+          var index = $(".project_thumb img").index(this);
+          $("#mydiv").hSlider("move_index", index, true);
         });
 
         function load_img_src() {

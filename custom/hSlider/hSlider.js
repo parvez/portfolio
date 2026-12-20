@@ -77,13 +77,11 @@
         }
       });
       function after_anim(el, px) {
-        $('li', el).removeClass("hSlider_selected");
-        $('li', el).each(function(i) {
-          var that = $(this);
-          if( that.position().left == px ) {
-            that.addClass("hSlider_selected");
-          }
-        });
+        // Mark the nearest panel as selected. An exact pixel match fails
+        // after dragging or clicking a tick, which left nothing selected.
+        var lis = $('li', el);
+        var idx = Math.round(parseFloat(px) / lis.width());
+        lis.removeClass("hSlider_selected").eq(idx).addClass("hSlider_selected");
       }
     },
     init: function( options ) {
@@ -134,6 +132,14 @@
         };
         function document_mousemove_unbind(e) {
           $(document).unbind("mousemove", document_mousemove_bind);
+          // When a drag ends, snap to the nearest slide so the view
+          // is never left halfway between two panels.
+          var h = $(".hSlider_scroll .hSlider_handle", obj);
+          if (h.attr("is_dragging")) {
+            h.removeAttr("is_dragging");
+            var all = $(".hSlider_top ul li", obj);
+            obj.hSlider('move_index', all.index($(".hSlider_top .hSlider_selected", obj)), true);
+          }
         }
         function window_resize_bind(e) {
           $.each( [".hSlider_top ul", ".hSlider_bottom ul"], function(i, el) {
@@ -156,7 +162,7 @@
               var h = $(".hSlider_scroll .hSlider_handle", obj);
               var w2 = h.width();
               h.animate({ left: that.position().left + 6 });
-              var p = parseFloat(that.attr("pos")).toFixed(2);
+              var p = parseFloat(that.attr("pos"));
               obj.hSlider('move', p, true);
             });
         }
@@ -181,11 +187,6 @@
             $(document)
               .unbind("mousemove", document_mousemove_bind)
               .bind("mousemove", document_mousemove_bind);
-          })
-          .bind("mouseup", function() {
-            var that = $(this);
-            that.removeAttr("is_dragging");
-            $(document).unbind("mousemove", document_mousemove_bind);
           });
 
         obj.hSlider('move', 0, true);
