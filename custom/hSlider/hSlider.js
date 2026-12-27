@@ -2,9 +2,7 @@
  * jQuery Horizontal Slider 1.1
  * http://www.parfait.dev/
  *
- * Copyright 2012, Parvez Husain
- * Dual licensed under the MIT or GPL Version 2 licenses.
- * http://jquery.org/license
+ * Copyright 2012, Parvez Husain. All rights reserved.
  *
  * Date: Feb 13 2013
  *
